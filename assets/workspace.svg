@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 590">
+ <defs>
+  
+  <linearGradient id="cool" gradientUnits="userSpaceOnUse" x1="130" y1="212" x2="389.4" y2="212"><stop stop-color="#ed596a"/><stop offset="1" stop-color="#ff9484"/></linearGradient>
+
+  <filter id="shadow" x="-20%" y="-20%" height="150%" width="150%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#031635" flood-opacity=".31"/></filter>
+ </defs>
+
+ <g transform="translate(95 80)" font-family="Arial,sans-serif">
+  <rect width="510" height="430" fill="#fff" rx="18" filter="url(#shadow)"/>
+  <rect width="510" height="66" fill="#f5f7fb" rx="18"/><path d="M0 47H510V66H0z" fill="#f5f7fb"/>
+  <g transform="translate(32 16)" stroke="#315f89" fill="none" stroke-width="3"><rect x="1" y="14" width="28" height="22" rx="5"/><path d="M6 14V9a9 9 0 0 1 18 0v5m-9 8v6"/></g>
+  <text x="78" y="42" font-size="23" fill="#30475e" font-weight="bold">Encrypted prediction</text>
+  <text x="34" y="123" font-size="24" fill="#1d2940" font-weight="bold">Local result</text>
+  <text x="34" y="156" font-size="19" fill="#4b657f">Synthetic example · Output scores</text>
+  <g fill="#30475e" font-size="20">
+   <text x="34" y="220">Class A</text><text x="34" y="277">Class B</text><text x="34" y="334">Class C</text>
+   <text x="434" y="220">0.38</text><text x="434" y="277">0.12</text><text x="434" y="334">0.08</text>
+  </g>
+  <path d="M130 212H404M130 269H404M130 326H404" stroke="#eef1f7" stroke-width="18" stroke-linecap="round"/>
+  <path d="M130 212H389.4" stroke="url(#cool)" stroke-linecap="round" stroke-width="18"/>
+  <path d="M130 269H199.6M130 326H170.4" stroke="#345d85" stroke-linecap="round" stroke-width="18"/>
+  <path d="M32 365h445" stroke="#e7e8ee"/>
+  <text x="34" y="402" font-size="18" fill="#526e8a">Decrypted by the requesting Agent</text>
+ </g>
+</svg>

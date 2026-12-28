@@ -1,0 +1,14 @@
+<svg viewBox="0 0 124 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ink" x1="12" x2="100" y1="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5fff9"/>
+      <stop offset=".48" stop-color="#61eee1"/>
+      <stop offset="1" stop-color="#25c2b8"/>
+    </linearGradient>
+    <linearGradient id="ruby" x2=".8" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#defdfb"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 1H123L102 34H73L89 60L66 95L54 80L68 60L43 21H94L99 14H10Z" fill="url(#ink)"/>
+  <path d="M14 21H32L58 61L48 74Z" fill="url(#ruby)"/>
+</svg>

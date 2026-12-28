@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>PrivAI | Privacy-preserving AI for healthcare</title>
+  <meta name="description" content="Explore how PrivAI helps hospitals train a shared AI model with patient records kept on site. See how encrypted predictions work and explore the research prototype.">
+  <link rel="icon" type="image/svg+xml" href="assets/privai.svg">
+  <link rel="preload" as="image" href="assets/lab.webp">
+  <link rel="preload" as="font" type="font/ttf" href="assets/Montserrat-400Regular.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/Montserrat-700Bold.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <!-- The icon library is local so the page also works offline. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-width="1"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 9v6m4-6v6" stroke-width="2.5"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 0v6h5m-11 4h7m-7 4h6"/></symbol>
+      <symbol id="display" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M8 9v11m-2-13.6h.3M9 6.4h.3"/></symbol>
+      <symbol id="hospital" viewBox="0 0 48 48">
+        <path d="M6 43V19h8m20 0h8v24M2 43h44M14 43V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v36M20 43V33h8v10M24 10v8m-4-4h8M19 23h2m6 0h2m-10 5h2m6 0h2M10 24v1m0 5v1m0 5v1m28-13v1m0 5v1m0 5v1"/>
+      </symbol>
+      <symbol id="locked" viewBox="0 0 48 48">
+        <path d="M10 9v9c0 3 7 5 15 5m-15-5v10c0 3 5 5 12 5m-12-5v9c0 3 7 5 15 5m12-33v9M29 30v-4a5 5 0 1 1 10 0v4"/>
+        <ellipse cx="23.5" cy="9" rx="13.5" ry="5.3"/>
+        <rect x="25" y="30" width="18" height="14" rx="2.5"/><path d="M34 36v3"/>
+      </symbol>
+      <symbol id="cooperative" viewBox="0 0 48 48">
+        <path d="M17 8a17 17 0 0 0-9 16M31 8a17 17 0 0 1 9 16M15 40a17 17 0 0 0 18 0"/>
+        <circle cx="24" cy="9" r="5"/><circle cx="9" cy="33" r="5"/><circle cx="39" cy="33" r="5"/>
+        <path d="M24 18c-2 2-6 3-9 3v4c0 5 3 9 9 12 6-3 9-7 9-12v-4c-3 0-7-1-9-3Zm-4 9 3 3 5-6"/>
+      </symbol>
+      <symbol id="workspace" viewBox="0 0 48 48"><path d="m8 16 16 9 16-9-16-9-16 9Zm0 8 16 9 16-9M8 32l16 9 16-9"/></symbol>
+      <symbol id="training-icon" viewBox="0 0 48 48"><path d="m13 31 8-14m6 0 8 14M17 36h14"/><circle cx="24" cy="11" r="6"/><circle cx="10" cy="36" r="6"/><circle cx="38" cy="36" r="6"/><path d="M21 11h6m-3-3v6M7 36h6m-3-3v6m25 0h6m-3-3v6"/></symbol>
+      <symbol id="pred-icon" viewBox="0 0 48 48"><rect x="7" y="16" width="34" height="27" rx="5"/><path d="M15 16v-3a9 9 0 0 1 18 0v3M13 30h6l4-7 3 13 3-6h6"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead frame">
+    <a class="brand" href="#top" aria-label="PrivAI home">
+      <img src="assets/privai.svg" width="124" height="96" alt=""><span>Priv<span>AI</span></span>
+    </a>
+    <nav id="navigation" aria-label="Main navigation">
+      <div class="nav-group">
+        <button class="nav-item opener" aria-expanded="false" aria-controls="platform-links">Platform <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></button>
+        <div class="flyout" id="platform-links" hidden>
+          <a href="#platform">Platform overview</a>
+          <a href="#features">Product features</a>
+          <button data-screen="hub">PrivAI Hub preview</button>
+          <button data-screen="agent">Local Agent preview</button>
+          <button data-screen="prediction">Prediction preview</button>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-item opener" aria-expanded="false" aria-controls="cases-links">Use cases <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></button>
+        <div class="flyout" id="cases-links" hidden>
+          <a href="#hospitals">NHS trusts</a>
+          <a href="#research">Research networks</a>
+          <a href="#developers">AI developers</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-item opener" aria-expanded="false" aria-controls="tech-links">Technology <svg class="ico" aria-hidden="true"><use href="#chev"/></svg></button>
+        <div class="flyout" id="tech-links" hidden>
+          <a href="#training">Federated training</a>
+          <a href="#inference">Encrypted prediction</a>
+          <a href="assets/PrivAI-Architecture.pdf" download>Architecture brief (PDF)</a>
+        </div>
+      </div>
+      <a class="nav-item" href="#about">About us</a>
+      <a class="nav-item" href="#contact">Contact</a>
+      <button class="nav-item mobile-only" data-screen="hub">View prototype</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn outline" data-screen="hub">View prototype</button>
+      <button class="btn primary dotted" data-demo>Request a demo</button>
+      <button id="burger" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero frame" aria-labelledby="hero-heading">
+      <img src="assets/lab.webp" class="hero-image" width="1942" height="809" fetchpriority="high" alt="A clinical researcher examining a sample under a microscope in an Edinburgh laboratory">
+      <div class="hero-copy">
+        <p class="hero-kicker">Privacy-preserving AI for healthcare</p>
+        <h1 id="hero-heading">Train AI together.<br>Keep data local.</h1>
+        <p class="intro">PrivAI helps hospitals train a shared AI model and make predictions on encrypted data. Patient records stay at each hospital.</p>
+        <div class="actions">
+          <a class="btn white dotted" href="#platform">Explore the platform</a>
+          <a class="watch" href="#technology" id="watch"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform" class="content overview section" aria-labelledby="overview-heading">
+      <div class="overview-intro">
+        <h2 id="overview-heading">A shared AI model across healthcare organisations</h2>
+        <p>Each hospital runs a <strong>PrivAI Agent</strong> on its own infrastructure. A shared <strong>Hub</strong> coordinates training and adds the encrypted updates from each site.</p>
+        <h3>What does each hospital control?</h3>
+        <ul class="benefit-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#hospital"/></svg><span><strong>Patient records</strong> stay within the hospital.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#locked"/></svg><span><strong>Model updates</strong> leave the site in encrypted form.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#cooperative"/></svg><span><strong>Every site</strong> approves the training plan.</span></li>
+        </ul>
+        <button class="btn tinted dotted" data-screen="hub">View the PrivAI Hub</button>
+      </div>
+      <!-- All displayed counts come from the synthetic v6 software test. -->
+      <figure class="report" id="pilot">
+        <div class="report-inner">
+          <div class="report-title">
+            <h3>Training overview</h3>
+            <span>Synthetic data</span>
+          </div>
+          <div class="charts">
+            <div class="chart distribution">
+              <h4>Records by site</h4>
+              <div class="plot" role="img" aria-label="Forth had 2,000 records, Clyde had 3,000 and Tay had 1,500.">
+                <div style="--amount:66.6667%"><b>2,000</b><i></i><span>Forth</span></div>
+                <div style="--amount:100%"><b>3,000</b><i></i><span>Clyde</span></div>
+                <div style="--amount:50%"><b>1,500</b><i></i><span>Tay</span></div>
+              </div>
+            </div>
+            <div class="chart split">
+              <h4>Data split</h4>
+              <div class="donut" role="img" aria-label="6,500 records, 80 percent training and 20 percent testing">
+                <div><b>6,500</b><span>records</span></div>
+              </div>
+              <div class="legend"><span><b>80%</b> training</span><span><b>20%</b> test</span></div>
+            </div>
+          </div>
+          <div class="report-status">
+            <svg class="ico" aria-hidden="true"><use href="#tick"/></svg>
+            <div><strong>Model delivered to all three sites</strong><span>5 training rounds · 3 matching copies</span></div>
+          </div>
+        </div>
+        <figcaption>Results from a local test with synthetic records. <a href="assets/PrivAI-Architecture.pdf" download>Architecture brief (PDF)</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="content section features" aria-labelledby="features-heading">
+      <div class="centred">
+        <p class="eyebrow">Platform features</p>
+        <h2 id="features-heading">From local training to<br><span class="ink">encrypted prediction</span></h2>
+        <p>Explore the three workspaces using examples from the PrivAI prototype. Training and prediction have separate access controls.</p>
+      </div>
+      <div class="feature-grid">
+        <article id="hub">
+          <h3>PrivAI Hub<svg class="ico" aria-hidden="true"><use href="#workspace"/></svg></h3>
+          <ul class="checks">
+            <li>Invite three hospitals to a <strong>shared training project.</strong></li>
+            <li>Check which sites have approved the plan and connected their Agents.</li>
+            <li>Track training rounds and verify that each site received the same model.</li>
+          </ul>
+          <button class="plain" data-screen="hub"><svg class="ico" aria-hidden="true"><use href="#display"/></svg>Preview the Hub</button>
+        </article>
+        <article id="agent">
+          <h3>Local Agent<svg class="ico" aria-hidden="true"><use href="#training-icon"/></svg></h3>
+          <ul class="checks">
+            <li>Connect a local dataset to the agreed study and prepare it on site.</li>
+            <li><strong>Train locally</strong> and encrypt the model update before it leaves the hospital.</li>
+            <li>Check the combined update and contribute to its decryption.</li>
+          </ul>
+          <button class="plain" data-screen="agent"><svg class="ico" aria-hidden="true"><use href="#display"/></svg>Preview the Agent</button>
+        </article>
+        <article id="prediction">
+          <h3>Protected prediction<svg class="ico" aria-hidden="true"><use href="#pred-icon"/></svg></h3>
+          <ul class="checks">
+            <li>Choose an independent model that a provider has authorised you to use.</li>
+            <li>Send <strong>encrypted inputs</strong> to the provider for calculation.</li>
+            <li>Receive encrypted scores and read them locally with your own key.</li>
+          </ul>
+          <button class="plain" data-screen="prediction"><svg class="ico" aria-hidden="true"><use href="#display"/></svg>Preview predictions</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="technology" class="frame technology section" aria-labelledby="tech-title">
+      <div class="diagram" aria-hidden="true" data-mode="train" data-phase="0">
+        <div class="chip">
+          <img src="assets/privai.svg" width="124" height="96" alt="">
+        </div>
+      </div>
+      <div class="explanation">
+        <h2 id="tech-title">How PrivAI works</h2>
+        <div role="group" aria-label="Select a workflow" class="switch">
+          <button id="training" data-mode="train" aria-pressed="true">Federated training</button>
+          <button id="inference" data-mode="infer" aria-pressed="false">Encrypted prediction</button>
+        </div>
+        <div class="step-list" role="group" aria-label="Walkthrough stages">
+          <p>Sites train locally. The Hub combines their encrypted updates. Every Agent checks the sum before the sites decrypt it together.</p>
+        </div>
+        <div class="walk-actions">
+          <button id="play-tour"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span>Play walkthrough</span></button>
+          <div class="progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame examples" id="use-cases" aria-labelledby="case-heading">
+      <div class="case-copy">
+        <h2 id="case-heading">PrivAI in <span class="ink">health research</span></h2>
+        <div class="audiences" role="tablist" aria-label="Research examples">
+          <button id="tab-hospitals" role="tab" aria-selected="true" aria-controls="hospitals">NHS trusts</button>
+          <button id="tab-research" role="tab" aria-selected="false" aria-controls="research" tabindex="-1">Research networks</button>
+          <button id="tab-developers" role="tab" aria-selected="false" aria-controls="developers" tabindex="-1">AI developers</button>
+        </div>
+        <div class="stories">
+          <article role="tabpanel" id="hospitals" tabindex="0" aria-labelledby="tab-hospitals">
+            <h3>Could a shared model predict readmissions more accurately?</h3>
+            <p>Three NHS trusts could compare a model trained at one hospital with one trained across all three. Each trust would test both models on its own records to see which better predicts readmissions.</p>
+          </article>
+          <article role="tabpanel" id="research" tabindex="0" aria-labelledby="tab-research" hidden>
+            <h3>How can centres study a rare condition together?</h3>
+            <p>A research network could agree on a common set of variables and train a model using small cohorts across several centres. Each centre would keep its individual case histories locally.</p>
+          </article>
+          <article role="tabpanel" id="developers" tabindex="0" aria-labelledby="tab-developers" hidden>
+            <h3>How closely do encrypted predictions match conventional ones?</h3>
+            <p>A developer could run the same synthetic examples through two versions of a model. Comparing the returned scores and processing times would show how encryption affects precision and speed.</p>
+          </article>
+        </div>
+        <button class="btn white dotted" data-demo data-topic="pilot">Discuss a pilot</button>
+      </div>
+      <div class="case-picture">
+        <img src="assets/radiology.webp" width="1942" height="809" alt="A radiologist studying brain scans" id="photo-hospitals" loading="lazy">
+        <img src="assets/research.webp" width="1448" height="1086" alt="Two clinical researchers reviewing a study together" id="photo-research" loading="lazy" hidden>
+        <img src="assets/workspace.svg" width="700" height="590" alt="Illustration of a local encrypted prediction request and its three output scores" id="photo-developers" loading="lazy" hidden>
+      </div>
+    </section>
+
+    <section id="about" class="content section about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">About PrivAI</p>
+        <h2 id="about-title">Research at<br><span class="ink">Edinburgh Napier University</span></h2>
+        <p>PrivAI is a research prototype led by Dr Baraq Ghaleb with support from Innovate UK’s CyberASAP programme.</p>
+        <p>We’re exploring how hospitals can learn from one another when they cannot bring their patient records together.</p>
+        <a class="plain" href="assets/PrivAI-Architecture.pdf" download><svg class="ico" aria-hidden="true"><use href="#doc"/></svg>Download architecture brief (PDF)</a>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What can I see in a demo?</summary>
+          <p>Follow an example from the first invitation to the final model. We can also show a separate prediction request and explain which information the provider and the requesting site can see.</p>
+        </details>
+        <details>
+          <summary>What leaves each hospital?</summary>
+          <p>During training, Agents send encrypted updates, record counts and coordination messages such as approvals and delivery receipts. The individual training records stay with the hospital.</p>
+        </details>
+        <details id="governance">
+          <summary>What does each site approve?</summary>
+          <p>Each site approves the training plan once. During that run, its Agent automatically helps decrypt each verified sum. A site can withdraw from an active project.</p>
+        </details>
+        <details>
+          <summary>Has PrivAI been tested with patients?</summary>
+          <p>The prototype test shown here used synthetic records on one computer. It checked that the software worked as intended. Clinical use would require separate validation and governance review.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="frame contact" id="contact" aria-labelledby="contact-title">
+      <img src="assets/researcher.webp" width="1902" height="827" alt="" loading="lazy">
+      <div class="contact-body">
+        <h2 id="contact-title">See PrivAI in action</h2>
+        <p>Bring a research question to our team or arrange a demonstration with synthetic data.</p>
+        <button class="btn white dotted" data-demo>Request a demo</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="content footer-inner">
+      <div class="identity">
+        <a class="brand" href="#top" aria-label="PrivAI home"><img src="assets/privai.svg" width="124" height="96" alt=""><span>Priv<span>AI</span></span></a>
+        <p>Privacy-preserving AI for healthcare research across organisations.</p>
+      </div>
+      <div><h3>Platform</h3><a href="#platform">Overview</a><a href="#features">Features</a><a href="#technology">How it works</a><a href="#use-cases">Use cases</a></div>
+      <div><h3>Resources</h3><button data-screen="hub">View prototype</button><a href="assets/PrivAI-Architecture.pdf" download>Architecture brief</a><a href="#about">About us</a><button id="privacy-open">Website privacy</button></div>
+      <div><h3>Contact</h3><p>Dr Baraq Ghaleb<br>Edinburgh Napier University</p><a class="address" href="mailto:B.Ghaleb@napier.ac.uk">B.Ghaleb@napier.ac.uk</a><button class="btn primary dotted" data-demo>Request a demo</button></div>
+    </div>
+    <div class="content baseline"><span>© 2026 PrivAI</span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="modal viewer" id="screen-dialog" aria-labelledby="screen-title">
+    <div class="viewer-header">
+      <div>
+        <h2 id="screen-title">PrivAI prototype</h2>
+        <p>Read-only workspace · Synthetic data</p>
+      </div>
+      <div class="viewer-tabs" role="group" aria-label="Choose a workspace">
+        <button data-preview="hub" aria-pressed="true">Hub</button>
+        <button data-preview="agent" aria-pressed="false">Agent</button>
+        <button data-preview="prediction" aria-pressed="false">Prediction</button>
+      </div>
+      <button class="dismiss" aria-label="Close preview"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="viewer-body"></div>
+  </dialog>
+  <dialog id="demo-dialog" aria-labelledby="demo-title" class="modal">
+    <div class="modal-body">
+      <button class="dismiss" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+      <p class="eyebrow">Contact PrivAI</p>
+      <h2 id="demo-title">Request a demo</h2>
+      <p>Prepare an email to Dr Baraq Ghaleb at Edinburgh Napier University. You can review it before sending.</p>
+      <form id="demo-form">
+        <label for="topic">I'm interested in</label>
+        <div class="select-wrap">
+          <select name="topic" id="topic">
+            <option value="overview">Platform overview</option>
+            <option value="train">Federated training</option>
+            <option value="infer">Encrypted prediction</option>
+            <option value="pilot">Research pilot</option>
+          </select>
+          <svg class="ico" aria-hidden="true"><use href="#chev"/></svg>
+        </div>
+        <label for="organisation">Organisation <span>(optional)</span></label>
+        <input id="organisation" name="organisation" type="text" maxlength="85" autocomplete="organization" placeholder="Hospital, university or company">
+        <label for="comments">Your question <span>(optional)</span></label>
+        <textarea id="comments" name="comments" rows="3" maxlength="400" aria-describedby="reminder"></textarea>
+        <small id="reminder">Please leave out patient and confidential information.</small>
+        <div class="modal-actions">
+          <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>Open email app</button>
+          <button type="button" class="btn outline" id="copy-message"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg>Copy draft</button>
+        </div>
+        <p class="direct">Email <a href="mailto:B.Ghaleb@napier.ac.uk">B.Ghaleb@napier.ac.uk</a></p>
+        <p id="copy-status" role="status"></p>
+        <textarea id="draft" aria-label="Email draft" readonly hidden rows="6"></textarea>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title" class="modal">
+    <div class="modal-body">
+      <button class="dismiss" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+      <p class="eyebrow">PrivAI</p>
+      <h2 id="privacy-title">Website privacy</h2>
+      <p>The walkthrough and workspace previews run in your browser and illustrate how the prototype works with synthetic data.</p>
+      <p>The contact form prepares a draft on your device. You decide whether to send it using your email provider. The website does not save your entries or send them to our team.</p>
+      <p>This page uses no advertising or analytics trackers. The hosting service may process technical information needed to serve the site.</p>
+      <p>For questions, email <a href="mailto:B.Ghaleb@napier.ac.uk">B.Ghaleb@napier.ac.uk</a>.</p>
+    </div>
+  </dialog>
+</body>
+</html>
